@@ -1,0 +1,1625 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products Page - Crystal Collection</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* === CSS START === */
+        :root {
+            --primary-purple: #4B0082;
+            --light-purple: #9370DB;
+            --very-light-purple: #E6E6FA;
+            --card-bg: #F8F8FF;
+            --dark-purple: #6A0DAD;
+            --gold: #ffd700;
+            --success: #4CAF50;
+            --danger: #ff5252;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 10px;
+            --transition: all 0.3s ease;
+        }
+        
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+        
+        body { 
+            background: linear-gradient(135deg, var(--very-light-purple) 0%, #f8f8f8 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+       
+        .navbar {
+            background: linear-gradient(90deg, var(--primary-purple), var(--dark-purple));
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            color: var(--gold);
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            color: #f1f1f1;
+            margin-right: 12px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+        }
+
+        .offer-btn {
+            background: var(--gold);
+            color: #000;
+            border-radius: 20px;
+            padding: 6px 15px;
+            font-weight: 600;
+        }
+
+        .offer-btn:hover {
+            background: white;
+            color: var(--primary-purple);
+        }
+
+        /* === PRODUCTS HEADER === */
+        .products-header {
+            background: linear-gradient(135deg, var(--dark-purple) 0%, var(--primary-purple) 100%);
+            color: white;
+            padding: 100px 20px 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-title h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .header-title p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1;
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-box input {
+            padding: 12px 15px 12px 45px;
+            width: 100%;
+            border-radius: 30px;
+            border: none;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 0 2px var(--gold);
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* === CART BUTTON === */
+        .cart-btn {
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: white;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .cart-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .cart-icon {
+            font-size: 18px;
+            color: var(--gold);
+        }
+
+        #cartCount {
+            background: linear-gradient(90deg, #ff416c, #ff4b2b);
+            color: white;
+            border-radius: 50%;
+            min-width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* === CART SIDEBAR === */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 380px;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            z-index: 2000;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            background: linear-gradient(135deg, var(--dark-purple), var(--primary-purple));
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .close-cart:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-items {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: var(--very-light-purple);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .cart-empty i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: var(--light-purple);
+            opacity: 0.5;
+        }
+
+        .cart-empty h3 {
+            margin-bottom: 10px;
+            color: var(--primary-purple);
+        }
+
+        /* === CART ITEMS === */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: var(--radius);
+            margin-bottom: 10px;
+            border: 1px solid #DDA0DD;
+            gap: 12px;
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+            min-width: 0; /* Prevents overflow */
+        }
+
+        .cart-item-name {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: var(--primary-purple);
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cart-item-price {
+            font-weight: 600;
+            color: var(--light-purple);
+            font-size: 14px;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .quantity-btn {
+            background: var(--light-purple);
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-purple);
+        }
+
+        .remove-btn {
+            background: var(--danger);
+        }
+
+        .cart-item-quantity {
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .cart-item-total {
+            font-weight: 700;
+            color: var(--primary-purple);
+            font-size: 16px;
+            white-space: nowrap;
+        }
+
+        /* === CART SUMMARY === */
+        .cart-summary {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #ddd;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-total h4 {
+            font-size: 18px;
+            color: var(--primary-purple);
+            margin: 0;
+        }
+
+        .total-amount {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-purple);
+        }
+
+        /* === CHECKOUT BUTTON === */
+        .checkout-btn {
+            background: linear-gradient(135deg, var(--light-purple), var(--primary-purple));
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(147, 112, 219, 0.3);
+        }
+
+        .checkout-btn:hover {
+            background: linear-gradient(135deg, var(--primary-purple), var(--light-purple));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(147, 112, 219, 0.4);
+        }
+
+        .checkout-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* === CHECKOUT MODAL === */
+        .checkout-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .checkout-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: var(--radius);
+            padding: 25px;
+            position: relative;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .checkout-modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            color: var(--primary-purple);
+            font-size: 22px;
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        /* === PRODUCTS SECTION === */
+        .container {
+            padding: 120px 20px 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid #DDA0DD;
+        }
+
+        .product:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-img-container {
+            height: 200px;
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--very-light-purple) 0%, #f0e6ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .product-img-container::before {
+            content: "💎";
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .product img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product:hover img {
+            transform: scale(1.05);
+        }
+
+        .product h3 {
+            font-size: 18px;
+            margin: 10px 0;
+            color: var(--primary-purple);
+            font-weight: 600;
+            line-height: 1.4;
+            height: 50px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-lineclamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .product p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .price {
+            color: var(--light-purple);
+            font-weight: 700;
+            font-size: 20px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .price::before {
+            content: "PKR";
+            font-size: 16px;
+            color: var(--dark-purple);
+        }
+
+        .product button {
+            background: linear-gradient(to right, var(--light-purple), var(--primary-purple));
+            color: #fff;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            margin-top: 10px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .product button:hover {
+            background: linear-gradient(to right, var(--primary-purple), var(--light-purple));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(147, 112, 219, 0.3);
+        }
+
+        .product button.added {
+            background: linear-gradient(to right, var(--success), #96c93d);
+        }
+
+        .button-icon {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .product button:hover .button-icon {
+            transform: rotate(15deg);
+        }
+
+        /* === RESULTS INFO === */
+        .results-info {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 1px solid #DDA0DD;
+        }
+
+        .results-icon {
+            font-size: 22px;
+            color: var(--light-purple);
+        }
+
+        /* === FOOTER === */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #666;
+            font-size: 14px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--card-bg);
+            flex-wrap: wrap;
+        }
+
+        .footer-icon {
+            font-size: 18px;
+            color: var(--light-purple);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .header-title h1 {
+                font-size: 2rem;
+            }
+            
+            .header-controls {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .search-box {
+                min-width: 100%;
+            }
+            
+            .cart-btn {
+                padding: 10px 15px;
+                font-size: 15px;
+            }
+            
+            .container {
+                padding: 150px 15px 20px;
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            .product {
+                padding: 15px;
+            }
+            
+            .product-img-container {
+                height: 180px;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-title h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header-title p {
+                font-size: 1rem;
+            }
+            
+            .cart-btn .cart-text {
+                display: none;
+            }
+            
+            .cart-btn {
+                padding: 10px;
+                min-width: 50px;
+                justify-content: center;
+            }
+            
+            .container {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 15px;
+                padding: 140px 10px 15px;
+            }
+            
+            .product h3 {
+                font-size: 16px;
+                height: 45px;
+            }
+            
+            .product p {
+                font-size: 13px;
+            }
+            
+            .price {
+                font-size: 18px;
+            }
+            
+            .product button {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+            
+            .cart-item {
+                flex-wrap: wrap;
+                padding: 12px;
+            }
+            
+            .cart-item-details {
+                min-width: 150px;
+            }
+            
+            .modal-content {
+                padding: 20px 15px;
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .cart-item-controls {
+                justify-content: center;
+            }
+        }
+
+        /* === OVERLAY FOR MOBILE === */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .cart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes cartBounce {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        .cart-animate {
+            animation: cartBounce 0.5s ease-in-out;
+        }
+        /* === CSS END === */
+    </style>
+</head>
+<body>
+    <!-- === HTML START === -->
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <div class="logo-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                CRYSTALLINE
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                    <li class="nav-item"><a class="nav-link offer-btn" href="offers.html">Special Offer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="new.html">New Arrival</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Products Header -->
+    <div class="products-header">
+        <div class="header-content">
+            <div class="header-title">
+                <h1>Crystal Collection</h1>
+                <p>Discover ethically sourced crystals for healing and spiritual growth</p>
+            </div>
+            <div class="header-controls">
+                <div class="search-box">
+                    <div class="search-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <input type="text" id="search" placeholder="Search crystals..." />
+                </div>
+                <button class="cart-btn" id="cartIcon">
+                    <i class="fas fa-shopping-cart cart-icon"></i>
+                    <span class="cart-text">Cart</span>
+                    <span id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Overlay (Mobile) -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Shopping Cart</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added dynamically -->
+        </div>
+        <div class="cart-summary">
+            <div class="cart-total">
+                <h4>Total:</h4>
+                <div class="total-amount">PKR <span id="cartTotal">0</span></div>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">
+                <i class="fas fa-lock"></i>
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Complete Your Purchase</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Checkout form will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Container -->
+    <div class="container" id="productList">
+        <!-- Products will be inserted here by JavaScript -->
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-icon">
+            <i class="fas fa-heart"></i>
+        </div>
+        <p>Crystal Collection &copy; 2023 | All products are ethically sourced</p>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- === JAVASCRIPT START === -->
+    <script>
+        // Product data - Complete merged array with all 30 products
+        // const products = [
+        //     { id: 1, name: "Amethyst Cluster", price: 1250, image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Amatista_Laye_2.jpg/1200px-Amatista_Laye_2.jpg' },
+        //     { id: 2, name: "Clear Quartz Point", price: 950, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0KlpQXwi6XV0CZNTBu0AQsKFHwMV1NJL9Bg&s' },
+        //     { id: 3, name: "Rose Quartz", price: 1150, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeWp-0K48ZhwzyoD1gdSuBlD6Yh7V4wP1uPA&s' },
+        //     { id: 4, name: "Citrine Tower", price: 1450, image: 'https://cdn.shopify.com/s/files/1/0273/4214/3566/files/StudioSession-35115-3.jpg?v=1686189378' },
+        //     { id: 5, name: "Black Obsidian Sphere", price: 1850, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeWhRifogBOvzrBc7CWsK2BOePmyqTruXLDQ&s' },
+        //     { id: 6, name: "Selenite Wand", price: 850, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLcASvhqPk-mRBXsVMz-Q9qQ2OEbTCWTSF6A&s' },
+        //     { id: 7, name: "Labradorite Palm Stone", price: 1650, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQz7GQCGl-VWwlhbjOXusiK-9H2Zt4lJ_HUAA&s' },
+        //     { id: 8, name: "Turquoise Chunk", price: 2200, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSteuC-NV2fVbEdUdMj4M_3-v_Lyp3jkWnGnw&s' },
+        //     { id: 9, name: "Pyrite Cube", price: 1950, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQ56NOaNCPqTcbu9SB3atvq0jKcxQ8gGyC8Q&s' },
+        //     { id: 10, name: "Jade Carving", price: 2450, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVjI1eh9sdhCMKd5GgcICEV17WwHvyFnjsmA&s' },
+        //     { id: 11, name: "Lapis Lazuli Pyramid", price: 1750, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpKwr3aKnPBO0VhCK-3U1E8tOvrYFlMl8ljg&s' },
+        //     { id: 12, name: "Hematite Ring", price: 1200, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0m5PJVK36iXuEQXWUOMJh0m0YakjIkGCj6w&s' },
+        //     { id: 13, name: "Moonstone Sphere", price: 1580, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR61RD8DvwJyn7SllMl0XVeGP8mFgYMh7JOfg&s' },
+        //     { id: 14, name: "Tiger's Eye Cluster", price: 1640, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq55kiRiVVcgzw7dL7frvsFDf9Nv6kkMl3EA&s' },
+        //     { id: 15, name: "Carnelian Sphere", price: 1700, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTznqzjboT-B5Oe4z4KF_TGMBtFMmm_DRR1Mw&s' },
+        //     { id: 16, name: "Malachite Cluster", price: 1760, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRc5CjD_R9-Kk0mZdm7K7xgJANBg86AU6PQWQ&s' },
+        //     { id: 17, name: "Aventurine Sphere", price: 1820, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZIlf1yovoTigt77XrXJsHOgUN7f7IsqWgQw&s' },
+        //     { id: 18, name: "Fluorite Cluster", price: 1880, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSx39UBefFmiBrSP_ZuXB9Zb1GZiFBiFKMKHQ&s' },
+        //     { id: 19, name: "Aquamarine Sphere", price: 1940, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQg3QK9f0K0U-2spp3o8cezz8tY8Ux5lf_igg&s' },
+        //     { id: 20, name: "Opal Cluster", price: 2000, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHaqrYqnC7zy-b_f0CicDaO09Olu2TFBS78Q&s' },
+        //     { id: 21, name: "Garnet Sphere", price: 2060, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQJIvLoa1wAXiWv_VYvAvMBOyqAVP8c8wVjA&s' },
+        //     { id: 22, name: "Peridot Cluster", price: 2120, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLAU4-9MWvSZcybqTVOga_MMWXWG7v8_aHrQ&s' },
+        //     { id: 23, name: "Moonstone Cluster", price: 2180, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCtJvopwiYQmfgK9RKJfP27ymoy_CbyAFxcQ&s' },
+        //     { id: 24, name: "Tiger's Eye Sphere", price: 2240, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdQ1F0ZObYTjcdir26Met2tXEenMPaNQmE1g&s' },
+        //     { id: 25, name: "Carnelian Cluster", price: 2300, image: 'https://sacredceremony.co/cdn/shop/products/il_fullxfull.4030670803_s3dg.jpg?v=1658306622' },
+        //     { id: 26, name: "Malachite Sphere", price: 2360, image: 'https://crystalmagic.com/cdn/shop/products/Malachiteshpere-2.jpg?v=1745515253' },
+        //     { id: 27, name: "Aventurine Cluster", price: 2420, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQzfIvmRjVFOtS3_GLYnvnkWILCnwbMT6uOg&s' },
+        //     { id: 28, name: "Fluorite Sphere", price: 2480, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt81tbIIDwVX8iwH0isqEn9ZVBTNgq7VJqxg&s' },
+        //     { id: 29, name: "Aquamarine Cluster", price: 2540, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9rvlnZEgjgGVgDmj7rsoG1AjeQz-JbIVSdw&s' },
+        //     { id: 30, name: "Opal Sphere", price: 2600, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcroZi1_ZOxBBGj0znF1hhIZwq5B0rswiTTQ&s' }
+        // ];
+
+        const products = [
+            {
+                id: 1,
+                name: "Amethyst Cluster",
+                price: 1250,
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Amatista_Laye_2.jpg/1200px-Amatista_Laye_2.jpg",
+                description: "One of the rarest minerals on Earth, deep red-brown and extremely valuable."
+            },
+            {
+                id: 2,
+                name: "Clear Quartz Point",
+                price: 950,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0KlpQXwi6XV0CZNTBu0AQsKFHwMV1NJL9Bg&s",
+                description: "A rare blue-green gem known for its ocean-like color."
+            },
+            {
+                id: 3,
+                name: "Rose Quartz",
+                price: 1150,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeWp-0K48ZhwzyoD1gdSuBlD6Yh7V4wP1uPA&s",
+                description: "A rare violet-gray gemstone discovered after faceting, prized by collectors."
+            },
+            {
+                id: 4,
+                name: "Citrine Tower",
+                price: 1450,
+                image: "https://cdn.shopify.com/s/files/1/0273/4214/3566/files/StudioSession-35115-3.jpg?v=1686189378",
+                description: "A soft pink to lavender gemstone found in very few locations."
+            },
+            {
+                id: 5,
+                name: "Black Obsidian Sphere",
+                price: 1850,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeWhRifogBOvzrBc7CWsK2BOePmyqTruXLDQ&s",
+                description: "An intensely red gemstone far rarer than diamonds."
+            },
+            {
+                id: 6,
+                name: "Selenite Wand",
+                price: 850,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLcASvhqPk-mRBXsVMz-Q9qQ2OEbTCWTSF6A&s",
+                description: "A tough green gemstone symbolizing luck, harmony and prosperity."
+            },
+            {
+                id: 7,
+                name: "Labradorite Palm Stone",
+                price: 1650,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQz7GQCGl-VWwlhbjOXusiK-9H2Zt4lJ_HUAA&s",
+                description: "A bright blue gemstone that glows under UV light."
+            },
+            {
+                id: 8,
+                name: "Turquoise Chunk",
+                price: 2200,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSteuC-NV2fVbEdUdMj4M_3-v_Lyp3jkWnGnw&s",
+                description: "A color-changing gemstone that shifts from green to red."
+            },
+            {
+                id: 9,
+                name: "Pyrite Cube",
+                price: 1950,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQ56NOaNCPqTcbu9SB3atvq0jKcxQ8gGyC8Q&s",
+                description: "An extremely rare dark blue-green gemstone from Sri Lanka."
+            },
+            {
+                id: 10,
+                name: "Jade Carving",
+                price: 2450,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVjI1eh9sdhCMKd5GgcICEV17WwHvyFnjsmA&s",
+                description: "A neon blue-green tourmaline famous for its electric glow."
+            },
+            {
+                id: 11,
+                name: "Lapis Lazuli Pyramid",
+                price: 1750,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpKwr3aKnPBO0VhCK-3U1E8tOvrYFlMl8ljg&s",
+                description: "A dark opal with vivid rainbow flashes of color."
+            },
+            {
+                id: 12,
+                name: "Hematite Ring",
+                price:  1200,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0m5PJVK36iXuEQXWUOMJh0m0YakjIkGCj6w&s",
+                description: "A rare colorless to pale blue gemstone with high brilliance."
+            },
+            {
+                id: 13,
+                name: "Moonstone Sphere",
+                price: 1580,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR61RD8DvwJyn7SllMl0XVeGP8mFgYMh7JOfg&s",
+                description: "A blue-violet gemstone found only in Tanzania."
+            },
+            {
+                id: 14,
+                name: "Tiger's Eye Cluster",
+                price: 1640,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq55kiRiVVcgzw7dL7frvsFDf9Nv6kkMl3EA&s",
+                description: "A pale pink crystal associated with love and emotional healing."
+            },
+            {
+                id: 15,
+                name: "Carnelian Sphere",
+                price: 1700,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTznqzjboT-B5Oe4z4KF_TGMBtFMmm_DRR1Mw&s",
+                description: "Deep blue crystal representing wisdom and truth, perfect for jewelry."
+            },
+            {
+                id: 16,
+                name: "Malachite Cluster",
+                price: 1760,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRc5CjD_R9-Kk0mZdm7K7xgJANBg86AU6PQWQ&s",
+                description: "A green banded stone known for protection and transformation."
+            },
+            {
+                id: 17,
+                name: "Aventurine Sphere",
+                price: 1820,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZIlf1yovoTigt77XrXJsHOgUN7f7IsqWgQw&s",
+                description: "A colorful crystal associated with focus and mental clarity."
+            },
+            {
+                id: 18,
+                name: "Fluorite Cluster",
+                price: 1880,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSx39UBefFmiBrSP_ZuXB9Zb1GZiFBiFKMKHQ&s",
+                description: "Metallic crystal perfect for jewelry, keychains, and worry stones."
+            },
+            {
+                id: 19,
+                name: "Aquamarine Sphere",
+                price: 1940,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQg3QK9f0K0U-2spp3o8cezz8tY8Ux5lf_igg&s",
+                description: "One of the rarest minerals on Earth, deep red-brown and extremely valuable."
+            },
+            {
+                id: 20,
+                name: "Opal Cluster",
+                price: 2000,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHaqrYqnC7zy-b_f0CicDaO09Olu2TFBS78Q&s",
+                description: "A rare blue-green gem known for its ocean-like color."
+            },
+            {
+                id: 21,
+                name: "Garnet Sphere",
+                price: 2060,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQJIvLoa1wAXiWv_VYvAvMBOyqAVP8c8wVjA&s",
+                description: "A rare violet-gray gemstone discovered after faceting, prized by collectors."
+            },
+            {
+                id: 22,
+                name: "Peridot Cluster",
+                price: 2120,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLAU4-9MWvSZcybqTVOga_MMWXWG7v8_aHrQ&s",
+                description: "A soft pink to lavender gemstone found in very few locations."
+            },
+            {
+                id: 23,
+                name: "Moonstone Cluster",
+                price: 2180,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCtJvopwiYQmfgK9RKJfP27ymoy_CbyAFxcQ&s",
+                description: "An intensely red gemstone far rarer than diamonds."
+            },
+            {
+                id: 24,
+                name: "Tiger's Eye Sphere",
+                price: 2240,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdQ1F0ZObYTjcdir26Met2tXEenMPaNQmE1g&s",
+                description: "A tough green gemstone symbolizing luck, harmony and prosperity."
+            },
+            {
+                id: 25,
+                name: "Carnelian Cluster",
+                price: 2300,
+                image: "https://sacredceremony.co/cdn/shop/products/il_fullxfull.4030670803_s3dg.jpg?v=1658306622",
+                description: "A bright blue gemstone that glows under UV light."
+            },
+            {
+                id: 26,
+                name: "Malachite Sphere",
+                price: 2360,
+                image: "https://crystalmagic.com/cdn/shop/products/Malachiteshpere-2.jpg?v=1745515253",
+                description: "A color-changing gemstone that shifts from green to red."
+            },
+            {
+                id: 27,
+                name: "Aventurine Cluster",
+                price: 2420,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQzfIvmRjVFOtS3_GLYnvnkWILCnwbMT6uOg&s",
+                description: "An extremely rare dark blue-green gemstone from Sri Lanka."
+            },
+            {
+                id: 28,
+                name: "Fluorite Sphere",
+                price: 2480,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt81tbIIDwVX8iwH0isqEn9ZVBTNgq7VJqxg&s",
+                description: "A neon blue-green tourmaline famous for its electric glow."
+            },
+            {
+                id: 29,
+                name: "Aquamarine Cluster",
+                price: 2540,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9rvlnZEgjgGVgDmj7rsoG1AjeQz-JbIVSdw&s",
+                description: "A dark opal with vivid rainbow flashes of color."
+            },
+            {
+                id: 30,
+                name: "Opal Sphere",
+                price: 2600,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcroZi1_ZOxBBGj0znF1hhIZwq5B0rswiTTQ&s",
+                description: "A rare colorless to pale blue gemstone with high brilliance."
+            },
+        ];
+
+
+        // Initialize cart from localStorage or create new
+        let cart = JSON.parse(localStorage.getItem('crystalline_cart')) || {
+            items: [],
+            total: 0,
+            count: 0
+        };
+
+        // DOM Elements
+        const cartCount = document.getElementById('cartCount');
+        const cartIcon = document.getElementById('cartIcon');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const closeCart = document.getElementById('closeCart');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const checkoutModal = document.getElementById('checkoutModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalBody = document.getElementById('modalBody');
+        const searchInput = document.getElementById('search');
+        const productList = document.getElementById('productList');
+        const cartOverlay = document.getElementById('cartOverlay');
+
+        // Initialize the page
+        function initializePage() {
+            updateCartDisplay();
+            renderProducts(products);
+            updateCartSidebar();
+            checkoutBtn.disabled = cart.items.length === 0;
+        }
+
+        // Render products
+        function renderProducts(productsToShow) {
+            productList.innerHTML = '';
+            
+            // Show results info
+            const resultsInfo = document.createElement('div');
+            resultsInfo.className = 'results-info';
+            resultsInfo.innerHTML = `
+                <div class="results-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <p>Showing <strong>${productsToShow.length}</strong> of ${products.length} products</p>
+            `;
+            productList.appendChild(resultsInfo);
+            
+            // Display each product
+            productsToShow.forEach(product => {
+                const div = document.createElement('div');
+                div.className = 'product';
+                div.innerHTML = `
+                    <div class="product-img-container">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/300x200?text=Crystal'">
+                    </div>
+                    <h3>${product.name}</h3>
+                    <p>Natural crystal for healing and meditation</p>
+                    <div class="price">${product.price.toLocaleString()}</div>
+                    <button data-id="${product.id}">
+                        <div class="button-icon">
+                            <i class="fas fa-cart-plus"></i>
+                        </div>
+                        Add to Cart
+                    </button>
+                `;
+
+                // Add to cart functionality
+                const addButton = div.querySelector('button');
+                addButton.addEventListener('click', () => {
+                    addToCart(product);
+                    
+                    // Visual feedback for adding to cart
+                    const buttonIcon = addButton.querySelector('.button-icon');
+                    buttonIcon.innerHTML = '<i class="fas fa-check"></i>';
+                    addButton.innerHTML = `
+                        <div class="button-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        Added!
+                    `;
+                    addButton.classList.add('added');
+                    
+                    // Reset button after 1.5 seconds
+                    setTimeout(() => {
+                        addButton.innerHTML = `
+                            <div class="button-icon">
+                                <i class="fas fa-cart-plus"></i>
+                            </div>
+                            Add to Cart
+                        `;
+                        addButton.classList.remove('added');
+                    }, 1500);
+                });
+
+                productList.appendChild(div);
+            });
+        }
+
+        // Add to cart function
+        function addToCart(product) {
+            // Check if product already exists in cart
+            const existingItemIndex = cart.items.findIndex(item => item.id === product.id);
+            
+            if (existingItemIndex !== -1) {
+                // Increment quantity
+                cart.items[existingItemIndex].quantity = (cart.items[existingItemIndex].quantity || 1) + 1;
+            } else {
+                // Add new item with quantity
+                cart.items.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            // Update cart totals
+            cart.total += product.price;
+            cart.count += 1;
+            
+            // Update UI
+            updateCartDisplay();
+            updateCartSidebar();
+            saveCartToStorage();
+            
+            // Animate cart icon
+            cartIcon.classList.add('cart-animate');
+            setTimeout(() => cartIcon.classList.remove('cart-animate'), 500);
+        }
+
+        // Remove item from cart
+        function removeFromCart(productId) {
+            const itemIndex = cart.items.findIndex(item => item.id === productId);
+            
+            if (itemIndex !== -1) {
+                const item = cart.items[itemIndex];
+                
+                // Update totals
+                cart.total -= item.price * item.quantity;
+                cart.count -= item.quantity;
+                
+                // Remove item
+                cart.items.splice(itemIndex, 1);
+                
+                // Update UI
+                updateCartDisplay();
+                updateCartSidebar();
+                saveCartToStorage();
+                
+                // Animate cart icon
+                cartIcon.classList.add('cart-animate');
+                setTimeout(() => cartIcon.classList.remove('cart-animate'), 500);
+            }
+        }
+
+        // Update item quantity in cart
+        function updateCartItemQuantity(productId, change) {
+            const itemIndex = cart.items.findIndex(item => item.id === productId);
+            
+            if (itemIndex !== -1) {
+                const item = cart.items[itemIndex];
+                const oldQuantity = item.quantity;
+                
+                // Update quantity
+                item.quantity += change;
+                
+                if (item.quantity < 1) {
+                    // Remove item if quantity reaches 0
+                    removeFromCart(productId);
+                    return;
+                }
+                
+                // Update totals
+                cart.total += item.price * change;
+                cart.count += change;
+                
+                // Update UI
+                updateCartDisplay();
+                updateCartSidebar();
+                saveCartToStorage();
+            }
+        }
+
+        // Update cart display (count and total)
+        function updateCartDisplay() {
+            cartCount.textContent = cart.count;
+            cartCount.classList.add('cart-animate');
+            setTimeout(() => cartCount.classList.remove('cart-animate'), 300);
+            
+            checkoutBtn.disabled = cart.items.length === 0;
+        }
+
+        // Update cart sidebar
+        function updateCartSidebar() {
+            cartItems.innerHTML = '';
+            
+            if (cart.items.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Your cart is empty</h3>
+                        <p>Add some crystals to your cart!</p>
+                    </div>
+                `;
+                cartTotal.textContent = '0';
+                return;
+            }
+            
+            // Add items to sidebar
+            cart.items.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                
+                const itemElement = document.createElement('div');
+                itemElement.className = 'cart-item';
+                itemElement.innerHTML = `
+                    <div class="cart-item-image">
+                        <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/100?text=Crystal'">
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">PKR ${item.price.toLocaleString()} each</div>
+                        <div class="cart-item-controls">
+                            <button class="quantity-btn remove-btn" data-id="${item.id}" data-action="decrease">-</button>
+                            <span class="cart-item-quantity">${item.quantity}</span>
+                            <button class="quantity-btn" data-id="${item.id}" data-action="increase">+</button>
+                            <div class="cart-item-total">PKR ${itemTotal.toLocaleString()}</div>
+                        </div>
+                    </div>
+                `;
+                
+                cartItems.appendChild(itemElement);
+            });
+            
+            // Update total
+            cartTotal.textContent = cart.total.toLocaleString();
+            
+            // Add event listeners to quantity buttons
+            cartItems.querySelectorAll('.quantity-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.dataset.id);
+                    const action = e.target.dataset.action;
+                    
+                    if (action === 'increase') {
+                        updateCartItemQuantity(productId, 1);
+                    } else if (action === 'decrease') {
+                        updateCartItemQuantity(productId, -1);
+                    }
+                });
+            });
+        }
+
+        // Save cart to localStorage
+        function saveCartToStorage() {
+            localStorage.setItem('crystalline_cart', JSON.stringify(cart));
+        }
+
+        // Clear cart after checkout
+        function clearCart() {
+            cart = { items: [], total: 0, count: 0 };
+            updateCartDisplay();
+            updateCartSidebar();
+            saveCartToStorage();
+        }
+
+        // Cart sidebar toggle
+        cartIcon.addEventListener('click', () => {
+            cartSidebar.classList.add('active');
+            cartOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeCart.addEventListener('click', closeCartSidebar);
+        cartOverlay.addEventListener('click', closeCartSidebar);
+
+        function closeCartSidebar() {
+            cartSidebar.classList.remove('active');
+            cartOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Checkout button click
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.items.length === 0) return;
+            
+            // Show checkout modal
+            showCheckoutModal();
+            closeCartSidebar();
+        });
+
+        // Show checkout modal
+        function showCheckoutModal() {
+            const shippingCost = 300;
+            const orderTotal = cart.total + shippingCost;
+            
+            modalBody.innerHTML = `
+                <form id="checkoutForm">
+                    <div class="mb-3">
+                        <label for="fullName" class="form-label">Full Name *</label>
+                        <input type="text" class="form-control" id="fullName" required placeholder="John Doe">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address *</label>
+                        <input type="email" class="form-control" id="email" required placeholder="john@example.com">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Phone Number *</label>
+                        <input type="tel" class="form-control" id="phone" required placeholder="0300-1234567">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="address" class="form-label">Shipping Address *</label>
+                        <textarea class="form-control" id="address" rows="3" required placeholder="House #, Street, City, Pakistan"></textarea>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <h5 class="mb-2">Order Summary</h5>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>Items (${cart.count}):</span>
+                            <span>PKR ${cart.total.toLocaleString()}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>Shipping:</span>
+                            <span>PKR ${shippingCost.toLocaleString()}</span>
+                        </div>
+                        <hr class="my-2">
+                        <div class="d-flex justify-content-between fw-bold">
+                            <span>Total:</span>
+                            <span>PKR ${orderTotal.toLocaleString()}</span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="checkout-btn w-100">
+                        <i class="fas fa-lock"></i>
+                        Place Order - PKR ${orderTotal.toLocaleString()}
+                    </button>
+                </form>
+            `;
+            
+            checkoutModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Add event listener to form
+            const checkoutForm = document.getElementById('checkoutForm');
+            if (checkoutForm) {
+                checkoutForm.addEventListener('submit', handleCheckoutSubmit);
+            }
+        }
+
+        // Handle checkout submission
+        function handleCheckoutSubmit(e) {
+            e.preventDefault();
+            
+            modalBody.innerHTML = `
+                <div class="text-center py-4">
+                    <i class="fas fa-check-circle text-success" style="font-size: 60px;"></i>
+                    <h3 class="mt-3">Order Confirmed!</h3>
+                    <p class="mb-2">Thank you for your purchase. Your order #${Math.floor(Math.random() * 1000000)} has been received.</p>
+                    <p class="mb-3">A confirmation email has been sent to your email address.</p>
+                    <p class="mb-4"><strong>Estimated delivery: 3-5 business days</strong></p>
+                    <button class="checkout-btn" id="continueShopping">
+                        <i class="fas fa-shopping-bag"></i>
+                        Continue Shopping
+                    </button>
+                </div>
+            `;
+            
+            // Clear cart
+            clearCart();
+            
+            // Add event listener to continue shopping button
+            document.getElementById('continueShopping').addEventListener('click', () => {
+                checkoutModal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            checkoutModal.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        // Close modal when clicking outside
+        checkoutModal.addEventListener('click', (e) => {
+            if (e.target === checkoutModal) {
+                checkoutModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Search functionality
+        searchInput.addEventListener('input', () => {
+            const value = searchInput.value.toLowerCase().trim();
+            if (value === '') {
+                renderProducts(products);
+            } else {
+                const filtered = products.filter(p => 
+                    p.name.toLowerCase().includes(value) || 
+                    p.price.toString().includes(value)
+                );
+                renderProducts(filtered);
+            }
+        });
+
+        // Close sidebar with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCartSidebar();
+                checkoutModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Initialize the page
+        initializePage();
+    </script>
+    <!-- === JAVASCRIPT END === -->
+</body>
+</html>
